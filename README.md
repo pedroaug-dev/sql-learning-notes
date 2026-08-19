@@ -1,12 +1,12 @@
-# SQL Learning Notes — Anotações e Exemplos Práticos
-Este repositório reúne anotações dos principais comandos SQL utilizados em bancos de dados relacionais. O objetivo é servir como material de estudo e consulta rápida com conceitos, exemplos práticos e resultados esperados.
+# SQL Learning Notes — Practical Notes and Examples
+This repository collects notes on the main SQL commands used in relational databases. Its purpose is to serve as study material and a quick reference, with concepts, practical examples, and expected results.
 
-O conteúdo está organizado com:
-- Conceito
-- Exemplo em SQL
-- Resultado esperado
+The content is organized as:
+- Concept
+- SQL example
+- Expected result
 
-## Base de dados utilizada nos exemplos
+## Database used in examples
 
 ### customers
 
@@ -28,19 +28,19 @@ O conteúdo está organizado com:
 
 | id | name |
 |----|------|
-| 1 | Eletrônicos |
-| 2 | Escritório |
+| 1 | Electronics |
+| 2 | Office |
 
 ## SELECT
 
-### Conceito
-O comando SELECT é utilizado para consultar dados de uma tabela, podendo retornar todas as colunas ou apenas colunas específicas.
+### Concept
+The SELECT statement is used to query data from a table, returning all columns or only specific ones.
 
-### Exemplo
+### Example
 ```sql
 SELECT * FROM products;
 ```
-### Resultado
+### Result
 
 | id | name     | price | stock | category_id |
 | -- | -------- | ----- | ----- | ----------- |
@@ -48,13 +48,13 @@ SELECT * FROM products;
 | 2  | Mouse    | 80    | 30    | 1           |
 | 3  | Teclado  | 150   | 20    | 1           |
 
-### Exemplo
+### Example
 
 ```sql
 SELECT name, price FROM products;
 ```
 
-### Resultado
+### Result
 
 | name     | price |
 | -------- | ----- |
@@ -64,18 +64,18 @@ SELECT name, price FROM products;
 
 ## WHERE
 
-### Conceito
+### Concept
 
-A cláusula WHERE é utilizada para filtrar registros com base em uma condição.
+The WHERE clause is used to filter rows based on a condition.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM products
 WHERE price > 100;
 ```
 
-### Resultado
+### Result
 
 | id | name     | price | stock | category_id |
 | -- | -------- | ----- | ----- | ----------- |
@@ -84,34 +84,34 @@ WHERE price > 100;
 
 ## AND / OR
 
-### Conceito
+### Concept
 
-Os operadores AND e OR permitem combinar múltiplas condições.
+The AND and OR operators allow combining multiple conditions.
 
-AND retorna quando todas são verdadeiras.
-OR retorna quando ao menos uma é verdadeira.
+AND returns rows when all conditions are true.
+OR returns rows when at least one condition is true.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM products
 WHERE price > 100 AND stock > 10;
 ```
 
-### Resultado
+### Result
 
 | id | name    | price | stock | category_id |
 | -- | ------- | ----- | ----- | ----------- |
 | 3  | Teclado | 150   | 20    | 1           |
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM products
 WHERE price > 100 OR stock > 25;
 ```
 
-### Resultado
+### Result
 
 | id | name     | price | stock | category_id |
 | -- | -------- | ----- | ----- | ----------- |
@@ -121,21 +121,21 @@ WHERE price > 100 OR stock > 25;
 
 ## LIKE
 
-### Conceito
+### Concept
 
-O operador LIKE permite buscar padrões em campos de texto.
+The LIKE operator allows pattern matching on text fields.
 
-% representa vários caracteres
-_ representa um caractere
+% represents multiple characters
+_ represents a single character
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM customers
 WHERE name LIKE 'P%';
 ```
 
-### Resultado
+### Result
 
 | id | name  | city    |
 | -- | ----- | ------- |
@@ -143,18 +143,18 @@ WHERE name LIKE 'P%';
 
 ## BETWEEN
 
-### Conceito
+### Concept
 
-O operador BETWEEN filtra valores dentro de um intervalo.
+BETWEEN filters values within a range.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM products
 WHERE price BETWEEN 100 AND 2000;
 ```
 
-### Resultado
+### Result
 
 | id | name    | price | stock | category_id |
 | -- | ------- | ----- | ----- | ----------- |
@@ -162,18 +162,18 @@ WHERE price BETWEEN 100 AND 2000;
 
 ## IN
 
-### Conceito
+### Concept
 
-O operador IN permite filtrar múltiplos valores.
+The IN operator filters multiple values.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM customers
 WHERE city IN ('Mineiros', 'Goiânia');
 ```
 
-### Resultado
+### Result
 
 | id | name   | city     |
 | -- | ------ | -------- |
@@ -183,18 +183,18 @@ WHERE city IN ('Mineiros', 'Goiânia');
 
 ## ORDER BY
 
-### Conceito
+### Concept
 
-ORDER BY ordena os resultados de forma crescente ou decrescente.
+ORDER BY sorts results ascending or descending.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM products
 ORDER BY price DESC;
 ```
 
-### Resultado
+### Result
 
 | id | name     | price | stock | category_id |
 | -- | -------- | ----- | ----- | ----------- |
@@ -204,18 +204,18 @@ ORDER BY price DESC;
 
 ## LIMIT
 
-### Conceito
+### Concept
 
-LIMIT restringe a quantidade de registros retornados.
+LIMIT restricts the number of rows returned.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT * FROM products
 LIMIT 2;
 ```
 
-### Resultado
+### Result
 
 | id | name     | price | stock | category_id |
 | -- | -------- | ----- | ----- | ----------- |
@@ -224,17 +224,17 @@ LIMIT 2;
 
 ## COUNT
 
-### Conceito
+### Concept
 
-COUNT conta a quantidade de registros.
+COUNT returns the number of rows.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT COUNT(*) FROM products;
 ```
 
-### Resultado
+### Result
 
 ```
 3
@@ -242,17 +242,17 @@ SELECT COUNT(*) FROM products;
 
 ## AVG
 
-### Conceito
+### Concept
 
-AVG calcula a média dos valores.
+AVG calculates the average of values.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT AVG(price) FROM products;
 ```
 
-### Resultado
+### Result
 
 ```
 1243.33
@@ -260,17 +260,17 @@ SELECT AVG(price) FROM products;
 
 ## SUM
 
-### Conceito
+### Concept
 
-SUM realiza a soma dos valores.
+SUM performs the sum of values.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT SUM(stock) FROM products;
 ```
 
-### Resultado
+### Result
 
 ```
 55
@@ -278,11 +278,11 @@ SELECT SUM(stock) FROM products;
 
 ## GROUP BY
 
-### Conceito
+### Concept
 
-GROUP BY agrupa registros para uso com funções agregadas.
+GROUP BY groups rows for use with aggregate functions.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT category_id, COUNT(*)
@@ -290,7 +290,7 @@ FROM products
 GROUP BY category_id;
 ```
 
-### Resultado
+### Result
 
 | category_id | count |
 | ----------- | ----- |
@@ -298,18 +298,18 @@ GROUP BY category_id;
 
 ## Alias (AS)
 
-### Conceito
+### Concept
 
-AS permite renomear colunas ou tabelas.
+AS allows renaming columns or tables.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT name AS product_name, price AS product_price
 FROM products;
 ```
 
-### Resultado
+### Result
 
 | product_name | product_price |
 | ------------ | ------------- |
@@ -319,11 +319,11 @@ FROM products;
 
 ## Subquery
 
-### Conceito
+### Concept
 
-Subquery é uma consulta dentro de outra consulta.
+A subquery is a query inside another query.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT *
@@ -333,7 +333,7 @@ SELECT AVG(price) FROM products
 );
 ```
 
-### Resultado
+### Result
 
 | id | name     | price | stock | category_id |
 | -- | -------- | ----- | ----- | ----------- |
@@ -341,11 +341,11 @@ SELECT AVG(price) FROM products
 
 ## INNER JOIN
 
-### Conceito
+### Concept
 
-INNER JOIN retorna apenas registros com correspondência entre tabelas.
+INNER JOIN returns only rows with matches between tables.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT products.name, categories.name
@@ -354,21 +354,21 @@ INNER JOIN categories
 ON categories.id = products.category_id;
 ```
 
-### Resultado
+### Result
 
 | name     | name        |
 | -------- | ----------- |
-| Notebook | Eletrônicos |
-| Mouse    | Eletrônicos |
-| Teclado  | Eletrônicos |
+| Notebook | Electronics |
+| Mouse    | Electronics |
+| Teclado  | Electronics |
 
 ## LEFT JOIN
 
-### Conceito
+### Concept
 
-LEFT JOIN retorna todos da tabela esquerda.
+LEFT JOIN returns all rows from the left table.
 
-### Exemplo
+### Example
 
 ```sql
 SELECT products.name, categories.name
@@ -379,28 +379,28 @@ ON categories.id = products.category_id;
 
 ## INSERT
 
-### Conceito
+### Concept
 
-INSERT adiciona novos registros.
+INSERT adds new rows.
 
-### Exemplo
+### Example
 
 ```sql
 INSERT INTO customers (name, city)
 VALUES ('João', 'Mineiros');
 ```
 
-### Resultado
+### Result
 
-Novo registro inserido na tabela customers.
+A new row is inserted into the customers table.
 
 ## UPDATE
 
-### Conceito
+### Concept
 
-UPDATE altera registros existentes.
+UPDATE modifies existing rows.
 
-### Exemplo
+### Example
 
 ```sql
 UPDATE products
@@ -408,37 +408,37 @@ SET price = 100
 WHERE id = 2;
 ```
 
-### Resultado
+### Result
 
-Produto atualizado.
+Product updated.
 
 ## DELETE
 
-### Conceito
+### Concept
 
-DELETE remove registros.
+DELETE removes rows.
 
-### Exemplo
+### Example
 
 ```sql
 DELETE FROM products
 WHERE id = 3;
 ```
 
-### Resultado
+### Result
 
-Registro removido.
+Row deleted.
 
-## Boas práticas
+## Best practices
 
-* Evitar SELECT *
-* Sempre usar WHERE em UPDATE
-* Sempre usar WHERE em DELETE
-* Utilizar aliases para melhorar leitura
-* Preferir JOIN ao invés de subquery quando possível
-* Padronizar nomes de colunas
-* Utilizar ORDER BY quando necessário
+* Avoid SELECT *
+* Always use WHERE in UPDATE
+* Always use WHERE in DELETE
+* Use aliases to improve readability
+* Prefer JOIN over subqueries when possible
+* Standardize column names
+* Use ORDER BY when necessary
 
-## Conclusão
+## Conclusion
 
-Este repositório apresenta os principais comandos SQL utilizados em bancos de dados relacionais, incluindo consultas, filtros, ordenação, agregações, subqueries e manipulação de dados. Os exemplos demonstram o uso prático de cada comando, servindo como material de estudo e consulta rápida para desenvolvimento de aplicações que utilizam SQL.
+This repository covers the main SQL commands used in relational databases, including queries, filters, sorting, aggregations, subqueries, and data manipulation. The examples demonstrate practical usage of each command and serve as study material and a quick reference for application development using SQL.
